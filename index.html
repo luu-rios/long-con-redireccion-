@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Escolar Unificado</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <!-- LOGIN PRINCIPAL -->
+    <div id="vistaLogin" class="contenedor">
+        <h2>Iniciar Sesión</h2>
+        <form id="formLoginGeneral">
+            <label for="usuario">Usuario:</label>
+            <input type="text" id="usuario" placeholder="prece / directivos / estudiantes" required>
+
+            <label for="password">Contraseña:</label>
+            <input type="password" id="password" placeholder="Ingresá tu contraseña" required>
+
+            <button type="submit">Ingresar</button>
+        </form>
+        <p id="mensajeError" class="error"></p>
+    </div>
+
+    <!-- 1. PANEL PRECEPTOR -->
+    <div id="panelPreceptor" class="contenedor ancho" style="display: none;">
+        <h2>Bienvenido Preceptor</h2>
+        <p>Registro fusionado de faltas y tardanzas justificadas</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Alumno/a</th>
+                    <th>Tipo de Registro</th>
+                    <th>Justificación / Detalle</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Lorena Gonsalez</td><td><select class="tipo-registro"><option value="presente">Presente</option><option value="falta_justificada">Falta Justificada</option><option value="tardanza_justificada">Tardanza Justificada</option></select></td><td><input type="text" placeholder="Motivo..."></td></tr>
+                <tr><td>Alma Molina</td><td><select class="tipo-registro"><option value="presente">Presente</option><option value="falta_justificada">Falta Justificada</option><option value="tardanza_justificada">Tardanza Justificada</option></select></td><td><input type="text" placeholder="Motivo..."></td></tr>
+                <tr><td>Grisel Duarte</td><td><select class="tipo-registro"><option value="presente">Presente</option><option value="falta_justificada">Falta Justificada</option><option value="tardanza_justificada">Tardanza Justificada</option></select></td><td><input type="text" placeholder="Motivo..."></td></tr>
+                <tr><td>Carlos Rios</td><td><select class="tipo-registro"><option value="presente">Presente</option><option value="falta_justificada">Falta Justificada</option><option value="tardanza_justificada">Tardanza Justificada</option></select></td><td><input type="text" placeholder="Motivo..."></td></tr>
+                <tr><td>Enrique Iglesias</td><td><select class="tipo-registro"><option value="presente">Presente</option><option value="falta_justificada">Falta Justificada</option><option value="tardanza_justificada">Tardanza Justificada</option></select></td><td><input type="text" placeholder="Motivo..."></td></tr>
+                <tr><td>Lautaro Gimenez</td><td><select class="tipo-registro"><option value="presente">Presente</option><option value="falta_justificada">Falta Justificada</option><option value="tardanza_justificada">Tardanza Justificada</option></select></td><td><input type="text" placeholder="Motivo..."></td></tr>
+            </tbody>
+        </table>
+        <button id="btnGuardarPreceptor">Guardar Faltas y Tardanzas</button>
+        <p id="resumenPreceptor" class="tarjeta" style="display: none;"></p>
+        <br><br>
+        <button type="button" class="btn-salir">Cerrar sesión</button>
+    </div>
+
+    <!-- 2. PANEL DIRECTIVOS -->
+    <div id="panelDirectivo" class="contenedor ancho" style="display: none;">
+        <h2>Bienvenidos Directivos</h2>
+        <div class="tarjeta">
+            <h3>Anuncio de Entrega de Boletines de Calificación</h3>
+            <p id="textoBoletines">La entrega de boletines de calificación se realizará este viernes de 08:00 a 12:00 hs en secretaría.</p>
+            <input type="text" id="nuevoAnuncioBoletines" placeholder="Actualizar anuncio de entrega de boletines...">
+            <button id="btnActualizarBoletines">Actualizar Anuncio</button>
+        </div>
+        <div class="tarjeta">
+            <h3>Notificación para los Padres</h3>
+            <textarea id="mensajePadres" rows="4" placeholder="Escribí acá la notificación para los padres..."></textarea>
+            <button id="btnEnviarPadres">Enviar Notificación a Padres</button>
+            <div id="historialNotificaciones"></div>
+        </div>
+        <br>
+        <button type="button" class="btn-salir">Cerrar sesión</button>
+    </div>
+
+    <!-- 3. PANEL ESTUDIANTES -->
+    <div id="panelEstudiante" class="contenedor ancho" style="display: none;">
+        <h2>Bienvenido Estudiante</h2>
+        <div class="tarjeta">
+            <h3>Calificaciones</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Materia</th>
+                        <th>Calificación</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Matemática</td><td>8</td></tr>
+                    <tr><td>Lengua</td><td>9</td></tr>
+                    <tr><td>Inglés</td><td>8</td></tr>
+                </tbody>
+            </table>
+            <h3 style="margin-top: 20px;">Cantidad de Faltas</h3>
+            <p><strong>Faltas justificadas:</strong> 2</p>
+            <p><strong>Faltas injustificadas:</strong> 1</p>
+        </div>
+        <br>
+        <button type="button" class="btn-salir">Cerrar sesión</button>
+    </div>
+
+    <script>
+        const vistaLogin = document.getElementById("vistaLogin");
+        const panelPreceptor = document.getElementById("panelPreceptor");
+        const panelDirectivo = document.getElementById("panelDirectivo");
+        const panelEstudiante = document.getElementById("panelEstudiante");
+        const mensajeError = document.getElementById("mensajeError");
+
+        document.getElementById("formLoginGeneral").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const u = document.getElementById("usuario").value.trim();
+            const p = document.getElementById("password").value.trim();
+
+            vistaLogin.style.display = "none";
+            panelPreceptor.style.display = "none";
+            panelDirectivo.style.display = "none";
+            panelEstudiante.style.display = "none";
+            mensajeError.textContent = "";
+
+            if (u === "prece" && p === "2026") {
+                panelPreceptor.style.display = "block";
+            } else if (u === "directivos" && p === "2026") {
+                panelDirectivo.style.display = "block";
+            } else if (u === "estudiantes" && p === "2027") {
+                panelEstudiante.style.display = "block";
+            } else {
+                vistaLogin.style.display = "block";
+                mensajeError.textContent = "Usuario o contraseña incorrectos.";
+            }
+        });
+
+        document.querySelectorAll(".btn-salir").forEach(btn => {
+            btn.addEventListener("click", () => {
+                panelPreceptor.style.display = "none";
+                panelDirectivo.style.display = "none";
+                panelEstudiante.style.display = "none";
+                vistaLogin.style.display = "block";
+                document.getElementById("formLoginGeneral").reset();
+            });
+        });
+
+        document.getElementById("btnGuardarPreceptor").addEventListener("click", function() {
+            const filas = document.querySelectorAll("#panelPreceptor tbody tr");
+            let faltasJ = 0;
+            let tardanzasJ = 0;
+            filas.forEach(fila => {
+                const tipo = fila.querySelector(".tipo-registro").value;
+                if (tipo === "falta_justificada") faltasJ++;
+                if (tipo === "tardanza_justificada") tardanzasJ++;
+            });
+            const resumen = document.getElementById("resumenPreceptor");
+            resumen.style.display = "block";
+            resumen.innerHTML = `<strong>Registro guardado:</strong> ${faltasJ} falta(s) justificada(s) y ${tardanzasJ} tardanza(s) justificada(s).`;
+        });
+
+        document.getElementById("btnActualizarBoletines").addEventListener("click", function() {
+            const nuevo = document.getElementById("nuevoAnuncioBoletines").value.trim();
+            if (nuevo !== "") {
+                document.getElementById("textoBoletines").textContent = nuevo;
+                document.getElementById("nuevoAnuncioBoletines").value = "";
+            }
+        });
+
+        document.getElementById("btnEnviarPadres").addEventListener("click", function() {
+            const msg = document.getElementById("mensajePadres").value.trim();
+            if (msg !== "") {
+                const item = document.createElement("p");
+                item.className = "tarjeta";
+                item.innerHTML = `<strong>Notificación enviada a los padres:</strong> ${msg}`;
+                document.getElementById("historialNotificaciones").prepend(item);
+                document.getElementById("mensajePadres").value = "";
+            }
+        });
+    </script>
+</body>
+</html>
